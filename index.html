@@ -1,35 +1,37 @@
-
 <!doctype html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
-<title>New Year Bingo · Aqua Splash</title>
+<title>Essence's Online Bingo</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
-color:#102e49;
+color:#57253e;
 background:
-radial-gradient(ellipse at 8% 12%,#bceef1 0,transparent 42%),
-radial-gradient(ellipse at 95% 65%,#b8d8ff 0,transparent 45%),
-linear-gradient(145deg,#e6fbfc,#f6fbff 50%,#d5eaff);
+radial-gradient(ellipse at 8% 12%,#ffd5e7 0,transparent 42%),
+radial-gradient(ellipse at 95% 65%,#ffc3dc 0,transparent 45%),
+linear-gradient(145deg,#fff0f6,#ffffff 50%,#ffe1ee);
 background-attachment:fixed;
 min-height:100vh;
 font:16px system-ui,sans-serif
 }
+
 header{
-background:#f5fdffdc;
-border-bottom:1px solid #a9dce8;
+background:#fff9fc;
+border-bottom:1px solid #f0b5cf;
 padding:18px max(20px,calc((100vw - 900px)/2));
 display:flex;
 align-items:center;
 gap:12px;
 position:relative
 }
+
 .heart{
-background:linear-gradient(135deg,#59c9d8,#1673bd);
+background:linear-gradient(135deg,#ff91bf,#d63384);
 color:white;
 border-radius:50%;
 width:46px;
@@ -37,71 +39,116 @@ height:46px;
 display:grid;
 place-items:center;
 font-size:32px;
-box-shadow:0 4px 16px #1b80af40
+flex-shrink:0;
+box-shadow:0 4px 16px #d6338430
 }
-header strong{color:#1263a5;font-size:27px;line-height:1}
+
+header strong{
+color:#c22570;
+font-size:24px;
+line-height:1.2
+}
+
 header:after{
-content:'✦  ✧  ✨  ✦';
+content:'✦  ♡  ✧';
 margin-left:auto;
-color:#b38b39;
+color:#df76a4;
 font-size:23px;
 letter-spacing:3px;
 white-space:nowrap
 }
+
 small,.eyebrow{
-color:#146484;
+color:#b43d77;
 letter-spacing:2px;
 font-weight:700;
 font-size:12px
 }
-main{max-width:900px;margin:32px auto;padding:0 16px}
-h1{font-size:36px;margin:10px 0 16px}
-h2{font-size:23px;margin:0 0 16px}
+
+main{
+max-width:900px;
+margin:32px auto;
+padding:0 16px
+}
+
+h1{
+font-size:36px;
+margin:10px 0 16px;
+color:#b51f65
+}
+
+h2{
+font-size:23px;
+margin:0 0 16px;
+color:#b51f65
+}
+
 .panel{
-background:#fafffff2;
-border:1px solid #b6dce8;
+background:#ffffffed;
+border:1px solid #efbed4;
 border-radius:22px;
 padding:22px;
 margin-bottom:18px;
-box-shadow:0 8px 24px #1c648a16
+box-shadow:0 8px 24px #c85b8a16
 }
+
 .panel:first-child:before{
-content:'✦  ✧  ✦';
+content:'✦  ♡  ✦';
 display:block;
-color:#b38b39;
+color:#dc78a5;
 font-size:20px;
 letter-spacing:4px;
 margin-bottom:8px
 }
-.muted{color:#45677c}
+
+.muted{color:#85576d}
+
 button,input,select{
 font:inherit;
 border-radius:14px;
 padding:14px;
-border:1px solid #afd2e1;
-color:#123754
+border:1px solid #e9b4cc;
+color:#682b49
 }
+
 button{
 cursor:pointer;
-background:#fff;
+background:#fff5fa;
 font-weight:700
 }
+
 button.primary{
-background:linear-gradient(115deg,#147eb9,#1555a4);
+background:linear-gradient(115deg,#ef5b9d,#c22570);
 color:white;
 border:0
 }
-button:disabled{opacity:.45;cursor:default}
+
+button:disabled{
+opacity:.45;
+cursor:default
+}
+
 input,select{
 width:100%;
 background:#fff;
 margin:8px 0 14px
 }
+
 label{font-weight:650}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions>*{flex:1;min-width:120px}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap
+}
+
+.actions>*{
+flex:1;
+min-width:120px
+}
+
 .ball{
-border:12px solid #168bc1;
+border:12px solid #ed69a3;
 border-radius:50%;
 width:130px;
 height:130px;
@@ -109,153 +156,201 @@ display:grid;
 place-items:center;
 font-weight:800;
 font-size:32px;
-color:#145f9b;
-background:radial-gradient(circle,#fff,#e4faff);
-box-shadow:0 0 22px #44c6e75c;
+color:#b51f65;
+background:radial-gradient(circle,#fff,#ffe4f0);
+box-shadow:0 0 22px #ed69a340;
 margin:12px auto
 }
+
 .center{text-align:center}
+
 .board{
 display:grid;
 grid-template-columns:repeat(15,minmax(0,1fr));
 gap:4px
 }
+
 .board span,.cell{
 display:grid;
 place-items:center;
-background:#eaf7fb;
-border:1px solid #b9dce7;
+background:#fff2f8;
+border:1px solid #efc2d7;
 border-radius:7px;
 font-weight:650;
 min-height:29px;
 font-size:13px
 }
+
 .board .hit,.cell.hit{
-background:linear-gradient(115deg,#147eb9,#1555a4);
+background:linear-gradient(115deg,#ef5b9d,#c22570);
 color:white;
-border-color:#1555a4
+border-color:#c22570
 }
+
 .cardgrid{
 display:grid;
 grid-template-columns:repeat(5,1fr);
 gap:6px
 }
+
 .cell{
 min-height:52px;
 font-size:22px;
 user-select:none
 }
+
 .cell.clickable{
 cursor:pointer;
 transition:transform .12s,background .12s
 }
-.cell.clickable:active{transform:scale(.94)}
-.cell.clickable:not(.hit):hover{
-background:#d5f0fa;
-border-color:#168bc1
+
+.cell.clickable:active{
+transform:scale(.94)
 }
-.cell.locked{opacity:.7;cursor:default}
+
+.cell.clickable:not(.hit):hover{
+background:#ffe4f0;
+border-color:#ed69a3
+}
+
+.cell.locked{
+opacity:1;
+cursor:default
+}
+
 .letter{
-color:#1263a5;
+color:#c22570;
 font-size:25px;
 font-weight:800;
 text-align:center
 }
+
 .badge{
-background:#d8f3f6;
-color:#145c79;
+display:inline-block;
+background:#ffe0ed;
+color:#a62b62;
 border-radius:20px;
 padding:7px 13px;
 font-size:13px;
-font-weight:700
+font-weight:700;
+margin:2px
 }
+
 .split{
 display:grid;
 grid-template-columns:1fr 1fr;
 align-items:center;
 gap:16px
 }
-.error{color:#a02c41;margin:12px 0}
+
+.error{
+color:#a02c41;
+margin:12px 0
+}
+
 .pattern-preview{
 display:grid;
 grid-template-columns:repeat(5,25px);
 gap:4px;
 margin:15px 0
 }
+
 .pattern-preview span{
 height:25px;
 border-radius:5px;
-background:#eaf7fb;
-border:1px solid #b9dce7
+background:#fff2f8;
+border:1px solid #efc2d7
 }
+
 .pattern-preview span.on{
-background:#147eb9;
-border-color:#1555a4
+background:#ef5b9d;
+border-color:#c22570
 }
+
 #project{display:none}
 body.project #project{display:block}
 body.project #main{display:none}
 body.project header{display:none}
-body.project .ball{width:220px;height:220px;font-size:65px}
-body.project .board span{min-height:50px;font-size:22px}
-hr{border-color:#c0dce8!important}
+
+body.project .ball{
+width:220px;
+height:220px;
+font-size:65px
+}
+
+body.project .board span{
+min-height:50px;
+font-size:22px
+}
+
+hr{border-color:#efc2d7!important}
+
 button:focus-visible,input:focus-visible{
-outline:3px solid #1386ba;
+outline:3px solid #d63384;
 outline-offset:2px
 }
 
 /* Player screen layout */
+
 .player-top-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:10px;
 margin-bottom:12px
 }
+
 .player-info{
-background:#fafffff2;
-border:1px solid #b6dce8;
+background:#ffffff;
+border:1px solid #efbed4;
 border-radius:16px;
 padding:12px;
-box-shadow:0 5px 15px #1c648a10;
+box-shadow:0 5px 15px #c85b8a10;
 min-width:0
 }
+
 .player-info h3{
 font-size:14px;
 margin:0 0 7px;
-color:#1263a5
+color:#b51f65
 }
+
 .player-info p{
 font-size:12px;
 margin:5px 0;
-color:#45677c
+color:#85576d
 }
+
 .pattern-side{text-align:center}
+
 .player-info .pattern-preview{
 grid-template-columns:repeat(5,18px);
 gap:3px;
 margin:10px auto;
 width:max-content
 }
+
 .player-info .pattern-preview span{
 height:18px;
 border-radius:4px
 }
+
 .player-ball{
 width:68px;
 height:68px;
-border:6px solid #168bc1;
+border:6px solid #ed69a3;
 font-size:21px;
 margin:5px auto;
 border-radius:50%;
 display:grid;
 place-items:center;
 font-weight:800;
-color:#145f9b;
-background:radial-gradient(circle,#fff,#e4faff);
-box-shadow:0 0 15px #44c6e75c
+color:#b51f65;
+background:radial-gradient(circle,#fff,#ffe4f0);
+box-shadow:0 0 15px #ed69a340
 }
 
 /* All recently called numbers */
+
 .recent-balls{
 display:flex;
 flex-wrap:wrap;
@@ -266,10 +361,11 @@ max-height:180px;
 overflow-y:auto;
 padding:3px 1px
 }
+
 .recent-ball{
-background:#d8f3f6;
-color:#145c79;
-border:1px solid #b6dce8;
+background:#ffe0ed;
+color:#a62b62;
+border:1px solid #efbed4;
 border-radius:7px;
 padding:3px 5px;
 font-size:9px;
@@ -279,30 +375,32 @@ white-space:nowrap
 }
 
 /* Winner announcement */
+
 .winner-banner{
-background:linear-gradient(135deg,#fff8d9,#fff0bd,#ffe5a5);
-border:2px solid #e8bf53;
+background:linear-gradient(135deg,#fff8fc,#ffe0ed,#ffc4dd);
+border:2px solid #ed83af;
 border-radius:20px;
 padding:17px 12px;
 margin-bottom:14px;
 text-align:center;
-box-shadow:0 6px 22px #d9a52b30;
+box-shadow:0 6px 22px #d6338425;
 animation:winner-pop .55s ease-out
 }
+
 .winner-banner h2{
-color:#9b6810;
+color:#b51f65;
 font-size:22px;
 margin:0 0 6px
 }
+
 .winner-banner p{
 margin:4px 0;
-color:#805b19;
+color:#a62b62;
 font-weight:700
 }
-.winner-trophy{
-font-size:38px;
-margin-bottom:4px
-}
+
+.winner-trophy{font-size:38px;margin-bottom:4px}
+
 @keyframes winner-pop{
 0%{transform:scale(.85);opacity:0}
 70%{transform:scale(1.04)}
@@ -310,6 +408,7 @@ margin-bottom:4px
 }
 
 /* Confetti */
+
 #confetti-layer{
 position:fixed;
 inset:0;
@@ -317,6 +416,7 @@ pointer-events:none;
 overflow:hidden;
 z-index:9999
 }
+
 .confetti-piece{
 position:absolute;
 top:-20px;
@@ -324,6 +424,7 @@ width:9px;
 height:15px;
 animation:confetti-fall 3.5s linear forwards
 }
+
 @keyframes confetti-fall{
 0%{transform:translateY(-20px) rotate(0deg);opacity:1}
 100%{transform:translateY(110vh) rotate(900deg);opacity:0}
@@ -337,7 +438,10 @@ main{margin:20px auto}
 .split{grid-template-columns:1fr}
 .cell{min-height:46px}
 h1{font-size:30px}
+header strong{font-size:20px}
+header:after{display:none}
 }
+
 @media(max-width:380px){
 .player-top-grid{gap:7px}
 .player-info{padding:9px}
@@ -352,11 +456,12 @@ grid-template-columns:repeat(5,15px)
 </head>
 
 <body>
+
 <header>
 <div class="heart">♡</div>
 <div>
-<strong>Bingo</strong><br>
-<small>NEW YEAR EDITION</small>
+<strong>Essence's Online Bingo</strong><br>
+<small>PINK & WHITE EDITION</small>
 </div>
 </header>
 
@@ -377,7 +482,11 @@ let project=false;
 let previousClaims=0;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
 }[c]));
 
 const joinCode=new URLSearchParams(location.search).get('room')||'';
@@ -411,8 +520,8 @@ let piece=document.createElement('span');
 piece.className='confetti-piece';
 piece.style.left=Math.random()*100+'%';
 piece.style.background=[
-'#147eb9','#35b9d0','#f2c14e',
-'#e76f91','#70c1b3','#8b75d7'
+'#d63384','#ff91bf','#f2c14e',
+'#ffffff','#ed69a3','#e9a8c8'
 ][Math.floor(Math.random()*6)];
 piece.style.animationDelay=Math.random()*1.2+'s';
 piece.style.animationDuration=(2.5+Math.random()*2)+'s';
@@ -449,22 +558,27 @@ err='';
 function home(){
 main.innerHTML=`
 <section class="panel">
-<div class="eyebrow">NEW YEAR EDITION</div>
-<h1>New Year Bingo</h1>
+<div class="eyebrow">PINK & WHITE EDITION</div>
+<h1>Essence's Online Bingo</h1>
 <p class="muted">Host a game or join a room with your friends.</p>
 <button class="primary" onclick="createRoom()" style="width:100%">
 Create Bingo Room
 </button>
 </section>
+
 <section class="panel">
 <h2>Join a room</h2>
 <form onsubmit="event.preventDefault();joinRoom()">
 <label>Room code</label>
 <input id="code" required maxlength="6" placeholder="e.g. CC8R6Y"
 value="${esc(joinCode)}" style="text-transform:uppercase">
+
 <label>Your nickname</label>
 <input id="nick" required maxlength="24" placeholder="e.g. Lucky Player">
-<button class="primary" style="width:100%">Get my Bingo card</button>
+
+<button class="primary" style="width:100%">
+Get my Bingo card
+</button>
 </form>
 <div class="error">${esc(err)}</div>
 </section>`;
@@ -518,9 +632,11 @@ busy=false;
 render();
 }
 
+/* Manual marking only */
+
 async function markNumber(n){
 if(busy||!session||session.role!=='player')return;
-if(state.status!=='active')return;
+if(state.status!=='active'||state.claimed)return;
 if(!state.called.includes(n))return;
 
 busy=true;
@@ -591,7 +707,6 @@ ${Array.from({length:25},(_,i)=>
 </section>`;
 }
 
-/* Winner announcement shown on player screen */
 function winnerBanner(){
 if(!state.claims||!state.claims.length)return '';
 
@@ -606,7 +721,6 @@ return `
 </section>`;
 }
 
-/* Player top information */
 function playerTopInfo(){
 let k=state.pattern||'horizontal';
 let n=state.called.at(-1);
@@ -614,7 +728,6 @@ let current=n
 ?'BINGO'[Math.floor((n-1)/15)]+'-'+n
 :'♡';
 
-/* Show every called number, newest first */
 let allCalled=[...state.called].reverse();
 
 return `
@@ -636,7 +749,7 @@ ${Array.from({length:25},(_,i)=>
 <div class="player-ball">${current}</div>
 <p>${state.called.length?'Latest draw':'Waiting for draw'}</p>
 
-<div style="border-top:1px solid #c0dce8;margin-top:9px;padding-top:8px">
+<div style="border-top:1px solid #efc2d7;margin-top:9px;padding-top:8px">
 <p style="font-weight:700;margin-bottom:7px">Recently Called Numbers</p>
 <div class="recent-balls">
 ${allCalled.length
@@ -644,7 +757,7 @@ ${allCalled.length
 <span class="recent-ball">
 ${'BINGO'[Math.floor((x-1)/15)]+'-'+x}
 </span>`).join('')
-:'<span style="font-size:11px;color:#45677c">No numbers called yet</span>'}
+:'<span style="font-size:11px;color:#85576d">No numbers called yet</span>'}
 </div>
 </div>
 </div>
@@ -705,15 +818,25 @@ return `
 <h2>${esc(s.name)}’s Bingo card</h2>
 <div class="cardgrid">
 ${[...'BINGO'].map(l=>`<div class="letter">${l}</div>`).join('')}
+
 ${s.card.map(n=>{
+
+/*
+Only manually marked numbers are highlighted.
+The FREE space is automatically marked.
+Called numbers do not automatically change color.
+*/
+
 let isMarked=n===0||marked.includes(n);
-let wasCalled=n!==0&&s.called.includes(n);
-let canClick=wasCalled&&s.status==='active'&&!s.claimed;
+
+let canClick=n!==0&&
+s.status==='active'&&
+!s.claimed;
 
 return `
 <div
 class="cell ${isMarked?'hit':''} ${canClick?'clickable':'locked'}"
-${canClick?`onclick="markNumber(${n})" title="Click to mark or unmark"`:''}
+${canClick?`onclick="markNumber(${n})"`:''}
 >
 ${n||'FREE'}
 </div>`;
@@ -725,7 +848,7 @@ ${s.status==='waiting'
 ?'Waiting for the host to start the round.'
 :s.status==='ended'
 ?'The round has ended.'
-:'Click the called numbers on your card to mark or unmark them.'}
+:'Find the called numbers on your card and tap them manually.'}
 </p>
 
 <button class="primary" style="width:100%"
@@ -735,6 +858,7 @@ ${s.claimed?'BINGO CLAIMED!':'BINGO! Claim win'}
 </button>
 </section>`;
 }
+
 function generateRoomQR(){
 const box=document.getElementById('roomQR');
 
@@ -753,11 +877,12 @@ new QRCode(box,{
 text:link,
 width:180,
 height:180,
-colorDark:'#102e49',
+colorDark:'#57253e',
 colorLight:'#ffffff',
 correctLevel:QRCode.CorrectLevel.H
 });
 }
+
 function render(){
 if(!session||!state)return home();
 
@@ -772,7 +897,7 @@ ended:'Round ended'
 
 let top=`
 <div class="eyebrow">${host?'HOST DASHBOARD':'PLAYER DASHBOARD'}</div>
-<h1>Bingo</h1>
+<h1>Essence's Online Bingo</h1>
 <p>
 <span class="badge">Room ${esc(s.code)}</span>
 <span class="badge">Round ${s.round}</span>
@@ -822,7 +947,7 @@ ${s.status==='waiting'
 </div>
 </div>
 </div>
-<hr style="border:0;border-top:1px solid #b9dce7;margin:20px 0">
+<hr style="border:0;border-top:1px solid #efc2d7;margin:20px 0">
 ${recent()}
 </section>`+
 boardPanel+
@@ -832,7 +957,6 @@ claims+
 ${s.players.map(p=>esc(p.name)).join(' · ')||'Waiting for players...'}
 </section>`;
 }else{
-/* Player screen: winner, pattern, current ball, all called numbers, and card only */
 main.innerHTML=top+
 winnerBanner()+
 playerTopInfo()+
@@ -875,9 +999,10 @@ function renderProject(){
 proj.innerHTML=`
 <div class="actions">
 <button onclick="project=false;document.body.classList.remove('project')">Back to dashboard</button>
-<button onclick="act('draw')" ${state.status!=='active'?'disabled':''}>Draw next ball</button>
+<button class="primary" onclick="act('draw')" ${state.status!=='active'?'disabled':''}>Draw next ball</button>
 </div>
 <section class="panel center">
+<div class="eyebrow">ESSENCE'S ONLINE BINGO</div>
 <div class="eyebrow">ROOM ${esc(state.code)} · ROUND ${state.round}</div>
 ${display()}
 ${recent()}
