@@ -203,6 +203,76 @@ button:focus-visible,input:focus-visible{
 outline:3px solid #1386ba;
 outline-offset:2px
 }
+
+/* Compact player information */
+.player-top-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:12px
+}
+.player-info{
+background:#fafffff2;
+border:1px solid #b6dce8;
+border-radius:16px;
+padding:12px;
+box-shadow:0 5px 15px #1c648a10;
+min-width:0
+}
+.player-info h3{
+font-size:14px;
+margin:0 0 7px;
+color:#1263a5
+}
+.player-info p{
+font-size:12px;
+margin:5px 0;
+color:#45677c
+}
+.player-info .pattern-preview{
+grid-template-columns:repeat(5,15px);
+gap:2px;
+margin:7px 0
+}
+.player-info .pattern-preview span{
+height:15px;
+border-radius:3px
+}
+.player-ball{
+width:68px;
+height:68px;
+border:6px solid #168bc1;
+font-size:21px;
+margin:5px auto;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-weight:800;
+color:#145f9b;
+background:radial-gradient(circle,#fff,#e4faff);
+box-shadow:0 0 15px #44c6e75c
+}
+
+/* Confetti */
+#confetti-layer{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:9999
+}
+.confetti-piece{
+position:absolute;
+top:-20px;
+width:9px;
+height:15px;
+animation:confetti-fall 3.5s linear forwards
+}
+@keyframes confetti-fall{
+0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+100%{transform:translateY(110vh) rotate(900deg);opacity:0}
+}
+
 @media(max-width:520px){
 main{margin:20px auto}
 .panel{padding:16px}
@@ -211,6 +281,15 @@ main{margin:20px auto}
 .split{grid-template-columns:1fr}
 .cell{min-height:46px}
 h1{font-size:30px}
+}
+@media(max-width:380px){
+.player-top-grid{gap:7px}
+.player-info{padding:9px}
+.player-info .pattern-preview{
+grid-template-columns:repeat(5,12px)
+}
+.player-info .pattern-preview span{height:12px}
+.player-ball{width:58px;height:58px;font-size:19px}
 }
 </style>
 </head>
@@ -236,6 +315,7 @@ let state=null;
 let busy=false;
 let err='';
 let project=false;
+let previousClaims=0;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -260,10 +340,49 @@ if(!r.ok)throw Error(data.error);
 return data;
 }
 
+function celebrate(){
+const old=document.querySelector('#confetti-layer');
+if(old)old.remove();
+
+const layer=document.createElement('div');
+layer.id='confetti-layer';
+
+for(let i=0;i<120;i++){
+let piece=document.createElement('span');
+piece.className='confetti-piece';
+piece.style.left=Math.random()*100+'%';
+piece.style.background=[
+'#147eb9','#35b9d0','#f2c14e',
+'#e76f91','#70c1b3','#8b75d7'
+][Math.floor(Math.random()*6)];
+piece.style.animationDelay=Math.random()*1.2+'s';
+piece.style.animationDuration=(2.5+Math.random()*2)+'s';
+layer.appendChild(piece);
+}
+
+document.body.appendChild(layer);
+setTimeout(()=>layer.remove(),5500);
+}
+
+function applyState(next){
+if(!next)return;
+
+let count=next.claims?.length||0;
+
+if(state!==null&&count>previousClaims){
+celebrate();
+}
+
+previousClaims=count;
+state=next;
+}
+
 function save(d){
 session={code:d.code,token:d.token,role:d.role};
 sessionStorage.setItem('bingoSession',JSON.stringify(session));
-state=d.state;
+state=null;
+previousClaims=0;
+applyState(d.state);
 history.replaceState(null,'','/');
 err='';
 }
@@ -317,6 +436,7 @@ document.querySelector('.error').textContent=e.message;
 function leave(){
 session=null;
 state=null;
+previousClaims=0;
 project=false;
 document.body.classList.remove('project');
 sessionStorage.removeItem('bingoSession');
@@ -330,7 +450,7 @@ if(busy)return;
 busy=true;
 try{
 let d=await api(a);
-state=d.state;
+applyState(d.state);
 err='';
 }catch(e){
 err=e.message;
@@ -348,7 +468,7 @@ if(!state.called.includes(n))return;
 busy=true;
 try{
 let d=await api('mark',{number:n});
-state=d.state;
+applyState(d.state);
 err='';
 }catch(e){
 err=e.message;
@@ -413,11 +533,42 @@ ${Array.from({length:25},(_,i)=>
 </section>`;
 }
 
+function playerTopInfo(){
+let k=state.pattern||'horizontal';
+let n=state.called.at(-1);
+let current=n
+?'BINGO'[Math.floor((n-1)/15)]+'-'+n
+:'♡';
+
+return `
+<div class="player-top-grid">
+
+<div class="player-info">
+<h3>🏆 Winning Pattern</h3>
+<b style="font-size:13px">${patterns[k]}</b>
+<div class="pattern-preview">
+${Array.from({length:25},(_,i)=>
+`<span class="${patternCells(k).includes(i)?'on':''}"></span>`
+).join('')}
+</div>
+<p>Center FREE counts automatically.</p>
+</div>
+
+<div class="player-info center">
+<h3>🎱 Current Ball Drawn</h3>
+<div class="player-ball">${current}</div>
+<p>${state.called.length?'Latest draw':'Waiting for draw'}</p>
+</div>
+
+</div>`;
+}
+
 async function setPattern(pattern){
 if(busy)return;
 busy=true;
 try{
-state=(await api('pattern',{pattern})).state;
+let d=await api('pattern',{pattern});
+applyState(d.state);
 err='';
 }catch(e){
 err=e.message;
@@ -563,10 +714,9 @@ ${s.players.map(p=>esc(p.name)).join(' · ')||'Waiting for players...'}
 </section>`;
 }else{
 main.innerHTML=top+
-patternPanel(false)+
+playerTopInfo()+
 playerCard()+
 `<section class="panel">
-${display()}
 ${recent()}
 </section>`+
 boardPanel+
@@ -622,8 +772,14 @@ async function poll(){
 if(!session||busy)return;
 try{
 let d=await api('state');
+
 if(JSON.stringify(d.state)!==JSON.stringify(state)){
+if(state===null){
+previousClaims=d.state.claims?.length||0;
 state=d.state;
+}else{
+applyState(d.state);
+}
 render();
 }
 }catch(e){
