@@ -204,7 +204,7 @@ outline:3px solid #1386ba;
 outline-offset:2px
 }
 
-/* Compact player information */
+/* Player screen layout */
 .player-top-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
@@ -229,14 +229,16 @@ font-size:12px;
 margin:5px 0;
 color:#45677c
 }
+.pattern-side{text-align:center}
 .player-info .pattern-preview{
-grid-template-columns:repeat(5,15px);
-gap:2px;
-margin:7px 0
+grid-template-columns:repeat(5,18px);
+gap:3px;
+margin:10px auto;
+width:max-content
 }
 .player-info .pattern-preview span{
-height:15px;
-border-radius:3px
+height:18px;
+border-radius:4px
 }
 .player-ball{
 width:68px;
@@ -251,6 +253,53 @@ font-weight:800;
 color:#145f9b;
 background:radial-gradient(circle,#fff,#e4faff);
 box-shadow:0 0 15px #44c6e75c
+}
+.recent-balls{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:5px;
+margin-top:8px
+}
+.recent-ball{
+background:#d8f3f6;
+color:#145c79;
+border:1px solid #b6dce8;
+border-radius:12px;
+padding:5px 8px;
+font-size:11px;
+font-weight:750
+}
+
+/* Winner announcement */
+.winner-banner{
+background:linear-gradient(135deg,#fff8d9,#fff0bd,#ffe5a5);
+border:2px solid #e8bf53;
+border-radius:20px;
+padding:17px 12px;
+margin-bottom:14px;
+text-align:center;
+box-shadow:0 6px 22px #d9a52b30;
+animation:winner-pop .55s ease-out
+}
+.winner-banner h2{
+color:#9b6810;
+font-size:22px;
+margin:0 0 6px
+}
+.winner-banner p{
+margin:4px 0;
+color:#805b19;
+font-weight:700
+}
+.winner-trophy{
+font-size:38px;
+margin-bottom:4px
+}
+@keyframes winner-pop{
+0%{transform:scale(.85);opacity:0}
+70%{transform:scale(1.04)}
+100%{transform:scale(1);opacity:1}
 }
 
 /* Confetti */
@@ -286,10 +335,11 @@ h1{font-size:30px}
 .player-top-grid{gap:7px}
 .player-info{padding:9px}
 .player-info .pattern-preview{
-grid-template-columns:repeat(5,12px)
+grid-template-columns:repeat(5,15px)
 }
-.player-info .pattern-preview span{height:12px}
+.player-info .pattern-preview span{height:15px}
 .player-ball{width:58px;height:58px;font-size:19px}
+.recent-ball{padding:4px 6px;font-size:10px}
 }
 </style>
 </head>
@@ -532,7 +582,22 @@ ${Array.from({length:25},(_,i)=>
 </section>`;
 }
 
-/* Player top section: pattern, current ball, and previous balls */
+/* Winner announcement shown on player screen */
+function winnerBanner(){
+if(!state.claims||!state.claims.length)return '';
+
+let winner=state.claims[state.claims.length-1];
+
+return `
+<section class="winner-banner">
+<div class="winner-trophy">🏆🎉🏆</div>
+<h2>WE HAVE A WINNER!</h2>
+<p>${esc(winner)}</p>
+<p>Congratulations!</p>
+</section>`;
+}
+
+/* Player top information */
 function playerTopInfo(){
 let k=state.pattern||'horizontal';
 let n=state.called.at(-1);
@@ -540,12 +605,12 @@ let current=n
 ?'BINGO'[Math.floor((n-1)/15)]+'-'+n
 :'♡';
 
-let previous=state.called.slice(0,-1).reverse();
+let previous=state.called.slice(0,-1).reverse().slice(0,12);
 
 return `
 <div class="player-top-grid">
 
-<div class="player-info">
+<div class="player-info pattern-side">
 <h3>🏆 Winning Pattern</h3>
 <b style="font-size:13px">${patterns[k]}</b>
 <div class="pattern-preview">
@@ -562,11 +627,11 @@ ${Array.from({length:25},(_,i)=>
 <p>${state.called.length?'Latest draw':'Waiting for draw'}</p>
 
 <div style="border-top:1px solid #c0dce8;margin-top:9px;padding-top:8px">
-<p style="font-weight:700;margin-bottom:7px">Previously Drawn</p>
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
+<p style="font-weight:700;margin-bottom:7px">Recently Called Numbers</p>
+<div class="recent-balls">
 ${previous.length
 ?previous.map(x=>`
-<span style="background:#d8f3f6;color:#145c79;border-radius:12px;padding:4px 7px;font-size:11px;font-weight:700">
+<span class="recent-ball">
 ${'BINGO'[Math.floor((x-1)/15)]+'-'+x}
 </span>`).join('')
 :'<span style="font-size:11px;color:#45677c">No previous numbers</span>'}
@@ -727,14 +792,11 @@ claims+
 ${s.players.map(p=>esc(p.name)).join(' · ')||'Waiting for players...'}
 </section>`;
 }else{
+/* Player screen: winner, pattern, current ball, recently called, and card only */
 main.innerHTML=top+
+winnerBanner()+
 playerTopInfo()+
-playerCard()+
-`<section class="panel">
-${recent()}
-</section>`+
-boardPanel+
-claims;
+playerCard();
 }
 
 main.innerHTML+=`
