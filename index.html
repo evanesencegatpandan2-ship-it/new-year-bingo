@@ -735,7 +735,29 @@ ${s.claimed?'BINGO CLAIMED!':'BINGO! Claim win'}
 </button>
 </section>`;
 }
+function generateRoomQR(){
+const box=document.getElementById('roomQR');
 
+if(!box||!session)return;
+
+box.innerHTML='';
+
+const link=location.origin+'/?room='+encodeURIComponent(session.code);
+
+if(typeof QRCode==='undefined'){
+box.textContent='QR Code could not be loaded.';
+return;
+}
+
+new QRCode(box,{
+text:link,
+width:180,
+height:180,
+colorDark:'#102e49',
+colorLight:'#ffffff',
+correctLevel:QRCode.CorrectLevel.H
+});
+}
 function render(){
 if(!session||!state)return home();
 
@@ -776,6 +798,14 @@ patternPanel(true)+
 <button onclick="projector()">Projector view</button>
 <button onclick="copyLink()">Copy join link</button>
 </div>
+
+<section class="panel center">
+<h2>📱 Scan to Join</h2>
+<p class="muted">Scan this QR code to join the Bingo room.</p>
+<div id="roomQR" style="display:flex;justify-content:center;margin:15px auto"></div>
+<p class="muted">Room Code: <b>${esc(s.code)}</b></p>
+</section>
+
 <section class="panel">
 <h2>Game controls</h2>
 <div class="split">
@@ -812,6 +842,8 @@ playerCard();
 main.innerHTML+=`
 <div class="error">${esc(err)}</div>
 <button onclick="leave()">Leave room</button>`;
+
+if(host)generateRoomQR();
 
 if(project)renderProject();
 }
