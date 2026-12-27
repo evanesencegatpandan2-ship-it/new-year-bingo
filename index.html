@@ -459,7 +459,6 @@ busy=false;
 render();
 }
 
-// Player manually marks or unmarks a number.
 async function markNumber(n){
 if(busy||!session||session.role!=='player')return;
 if(state.status!=='active')return;
@@ -533,12 +532,15 @@ ${Array.from({length:25},(_,i)=>
 </section>`;
 }
 
+/* Player top section: pattern, current ball, and previous balls */
 function playerTopInfo(){
 let k=state.pattern||'horizontal';
 let n=state.called.at(-1);
 let current=n
 ?'BINGO'[Math.floor((n-1)/15)]+'-'+n
 :'♡';
+
+let previous=state.called.slice(0,-1).reverse();
 
 return `
 <div class="player-top-grid">
@@ -558,6 +560,18 @@ ${Array.from({length:25},(_,i)=>
 <h3>🎱 Current Ball Drawn</h3>
 <div class="player-ball">${current}</div>
 <p>${state.called.length?'Latest draw':'Waiting for draw'}</p>
+
+<div style="border-top:1px solid #c0dce8;margin-top:9px;padding-top:8px">
+<p style="font-weight:700;margin-bottom:7px">Previously Drawn</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
+${previous.length
+?previous.map(x=>`
+<span style="background:#d8f3f6;color:#145c79;border-radius:12px;padding:4px 7px;font-size:11px;font-weight:700">
+${'BINGO'[Math.floor((x-1)/15)]+'-'+x}
+</span>`).join('')
+:'<span style="font-size:11px;color:#45677c">No previous numbers</span>'}
+</div>
+</div>
 </div>
 
 </div>`;
